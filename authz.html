@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support Desk Demo – authorization rules</title>
+</head>
+<body>
+<main>
+<h1>Authorization rules</h1>
+
+<!-- ===== Owner: full control of the two app pages (matched by account sub) ===== -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="YOUR_ACCOUNT_ID">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="resource" content="/help.html">
+  <meta itemprop="method" content="*">
+  <meta itemprop="action" content="allow">
+</div>
+
+<!-- ===== Ticket board (/index.html): visitors may add, move and delete tickets only ===== -->
+<!-- Add a ticket into a lane (also check 3 of a MOVE) -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="*">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="method" content="POST">
+  <meta itemprop="selector" content="ol.lane">
+  <meta itemprop="action" content="allow">
+</div>
+<!-- Delete a ticket (also check 2 of a MOVE) -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="*">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="method" content="DELETE">
+  <meta itemprop="selector" content="ol.lane > li.ticket">
+  <meta itemprop="action" content="allow">
+</div>
+<!-- Permit the MOVE operation itself (check 1; must not carry a selector) -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="*">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="method" content="MOVE">
+  <meta itemprop="action" content="allow">
+</div>
+
+<!-- ===== Help centre (/help.html): visitors may only update the vote counters ===== -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="*">
+  <meta itemprop="resource" content="/help.html">
+  <meta itemprop="method" content="PUT">
+  <meta itemprop="selector" content="article.kb > div.feedback > data[itemprop]">
+  <meta itemprop="action" content="allow">
+</div>
+
+<!-- ===== Configuration pages are not public ===== -->
+<div itemscope itemtype="https://pagelove.org/AuthorizationRule">
+  <meta itemprop="actor" content="*">
+  <meta itemprop="resource" content="/system/*">
+  <meta itemprop="resource" content="/authz.html">
+  <meta itemprop="resource" content="/schema.html">
+  <meta itemprop="method" content="*">
+  <meta itemprop="action" content="deny">
+</div>
+</main>
+</body>
+</html>

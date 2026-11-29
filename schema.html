@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support Desk Demo – schemas and shapes</title>
+</head>
+<body>
+<main>
+<h1>Schemas</h1>
+
+<div itemscope itemtype="https://schema.host/Enum">
+  <meta itemprop="name" content="urn:support:Priority">
+  <meta itemprop="value" content="Low">
+  <meta itemprop="value" content="Normal">
+  <meta itemprop="value" content="High">
+</div>
+
+<div itemscope itemtype="https://pagelove.org/Schema">
+  <meta itemprop="type" content="urn:support:Ticket">
+  <meta itemprop="name" content="Ticket">
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="title">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="customer">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="priority">
+    <meta itemprop="type" content="urn:support:Priority">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="description">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="0..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="created">
+    <meta itemprop="type" content="https://schema.host/DateTime">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+</div>
+
+<div itemscope itemtype="https://pagelove.org/Schema">
+  <meta itemprop="type" content="urn:support:Article">
+  <meta itemprop="name" content="Article">
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="title">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="category">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="body">
+    <meta itemprop="type" content="https://schema.host/Text">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+</div>
+
+<div itemscope itemtype="https://pagelove.org/Schema">
+  <meta itemprop="type" content="urn:support:Feedback">
+  <meta itemprop="name" content="Feedback">
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="yes">
+    <meta itemprop="type" content="https://schema.host/Integer">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+  <div itemprop="property" itemscope itemtype="https://pagelove.org/Property">
+    <meta itemprop="name" content="no">
+    <meta itemprop="type" content="https://schema.host/Integer">
+    <meta itemprop="cardinality" content="1..1">
+  </div>
+</div>
+
+<h1>Shape constraints</h1>
+
+<!-- Each board lane may hold only well-formed tickets, nothing else. -->
+<div itemscope itemtype="https://pagelove.org/ShapeConstraint">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="selector" content="ol.lane[id][data-status]">
+  <code itemprop="permit">li.ticket[id^="t-"][itemscope][itemtype="urn:support:Ticket"]</code>
+  <code itemprop="permit">h3[itemprop="title"]</code>
+  <code itemprop="permit">p[itemprop="customer"]</code>
+  <code itemprop="permit">data[itemprop="priority"][value="Low"]</code>
+  <code itemprop="permit">data[itemprop="priority"][value="Normal"]</code>
+  <code itemprop="permit">data[itemprop="priority"][value="High"]</code>
+  <code itemprop="permit">p[itemprop="description"]</code>
+  <code itemprop="permit">time[itemprop="created"][datetime]</code>
+  <code itemprop="constraint">:not(:has(li.ticket li))</code>
+  <code itemprop="constraint">:not(:has([itemprop] *))</code>
+  <code itemprop="constraint">:not(:has(> :not(li.ticket)))</code>
+</div>
+<!-- Every ticket needs its required fields. -->
+<div itemscope itemtype="https://pagelove.org/ShapeConstraint">
+  <meta itemprop="resource" content="/index.html">
+  <meta itemprop="selector" content="li.ticket">
+  <code itemprop="constraint">:has(> h3[itemprop="title"])</code>
+  <code itemprop="constraint">:has(> p[itemprop="customer"])</code>
+  <code itemprop="constraint">:has(> data[itemprop="priority"])</code>
+  <code itemprop="constraint">:has(> time[itemprop="created"])</code>
+</div>
+
+<!-- Help centre articles: limited formatting only. -->
+<div itemscope itemtype="https://pagelove.org/ShapeConstraint">
+  <meta itemprop="resource" content="/help.html">
+  <meta itemprop="selector" content="section#articles[aria-label]">
+  <code itemprop="permit">article.kb[id^="a-"][data-category]</code>
+  <code itemprop="permit">div.kb-content[itemscope][itemtype="urn:support:Article"]</code>
+  <code itemprop="permit">h2[itemprop="title"]</code>
+  <code itemprop="permit">p.kb-cat[itemprop="category"]</code>
+  <code itemprop="permit">div.kb-body[itemprop="body"]</code>
+  <code itemprop="permit">p</code>
+  <code itemprop="permit">ul</code>
+  <code itemprop="permit">ol</code>
+  <code itemprop="permit">li</code>
+  <code itemprop="permit">strong</code>
+  <code itemprop="permit">em</code>
+  <code itemprop="permit">code</code>
+  <code itemprop="permit">a[href^="https://"]</code>
+  <code itemprop="permit">a[href^="/"]</code>
+  <code itemprop="permit">div.feedback[itemscope][itemtype="urn:support:Feedback"]</code>
+</div>
+<!-- Vote counters: exactly the two counters, non-negative values. -->
+<div itemscope itemtype="https://pagelove.org/ShapeConstraint">
+  <meta itemprop="resource" content="/help.html">
+  <meta itemprop="selector" content="div.feedback[itemscope][itemtype=&quot;urn:support:Feedback&quot;]">
+  <code itemprop="permit">data[itemprop="yes"][value]:not([value^="-"])</code>
+  <code itemprop="permit">data[itemprop="no"][value]:not([value^="-"])</code>
+  <code itemprop="constraint">:has(> data[itemprop="yes"])</code>
+  <code itemprop="constraint">:has(> data[itemprop="no"])</code>
+  <code itemprop="constraint">:not(:has(data *))</code>
+</div>
+</main>
+</body>
+</html>

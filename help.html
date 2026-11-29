@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Desk Demo – Help centre</title>
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/help.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/index.html">Support Desk Demo</a>
+  <nav aria-label="Main">
+    <a href="/index.html">Tickets</a>
+    <a href="/help.html" aria-current="page">Help centre</a>
+  </nav>
+</header>
+
+<main id="app" class="narrow">
+  <h1 class="page-title">Help centre</h1>
+  <p class="lede">Guides for people building on Pagelove for the first time.</p>
+
+  <div class="search">
+    <label for="q">Search articles</label>
+    <input id="q" type="search" placeholder="Try “permissions” or “deploy”" autocomplete="off">
+    <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+    <p class="status" id="result-count" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="articles" aria-label="Articles">
+    <article class="kb" id="a-page-is-the-app" data-category="Getting started">
+      <div class="kb-content" itemscope itemtype="urn:support:Article">
+        <p class="kb-cat" itemprop="category">Getting started</p>
+        <h2 itemprop="title">Your page is the app: how Pagelove works</h2>
+        <div class="kb-body" itemprop="body">
+          <p>On Pagelove there is no separate backend or database to set up. Each HTML document you store <strong>is</strong> the application and its data. The platform stores it, serves it, and lets visitors change parts of it under rules you write into the site itself.</p>
+          <p>Every HTTP method can work on a whole page or on one element of it. Add a <code>Range: selector=…</code> header with a CSS selector and the request targets the matching element:</p>
+          <ul>
+            <li><strong>GET</strong> reads the page, or just the element you selected.</li>
+            <li><strong>POST</strong> adds new content inside an element, such as a new row in a list.</li>
+            <li><strong>PUT</strong> replaces an element, and <strong>DELETE</strong> removes it.</li>
+            <li><strong>MOVE</strong> moves an element somewhere else, like dragging a card between columns.</li>
+          </ul>
+          <p>Mark your data up with HTML microdata (<code>itemscope</code>, <code>itemtype</code>, <code>itemprop</code>) and Pagelove can validate it against schemas, check it with shape constraints, and stream every change to open browsers as it happens.</p>
+        </div>
+      </div>
+      <div class="feedback" itemscope itemtype="urn:support:Feedback">
+        <data itemprop="yes" value="0"></data>
+        <data itemprop="no" value="0"></data>
+      </div>
+    </article>
+
+    <article class="kb" id="a-first-deploy" data-category="Deploying">
+      <div class="kb-content" itemscope itemtype="urn:support:Article">
+        <p class="kb-cat" itemprop="category">Deploying</p>
+        <h2 itemprop="title">Deploying your first page over WebDAV</h2>
+        <div class="kb-body" itemprop="body">
+          <p>Each Pagelove host has two addresses: the public site your visitors use, and a separate WebDAV address for authoring files. You can find the exact WebDAV address for each host in the console. Don't guess it from the public name.</p>
+          <ol>
+            <li>Create an API key on the console's credentials page. Keep it secret: anyone with the key can change your site.</li>
+            <li>Write your page locally as a normal HTML file.</li>
+            <li>Upload it with any WebDAV client, or with <code>curl -X PUT</code> and the header <code>Authorization: Bearer</code> followed by your key.</li>
+            <li>Upload stylesheets and scripts first and the HTML page last, so the page never points at a file that isn't there yet.</li>
+          </ol>
+          <p>The WebDAV mount <em>is</em> the live site. Before you replace a file, save a copy and send its ETag in an <code>If-Match</code> header, so you don't overwrite a change someone else just made.</p>
+          <p>Edge caches keep pages for a few seconds. If you don't see your change, add a query string like <code>?cb=1</code> to the address.</p>
+        </div>
+      </div>
+      <div class="feedback" itemscope itemtype="urn:support:Feedback">
+        <data itemprop="yes" value="0"></data>
+        <data itemprop="no" value="0"></data>
+      </div>
+    </article>
+
+    <article class="kb" id="a-who-can-change-what" data-category="Permissions">
+      <div class="kb-content" itemscope itemtype="urn:support:Article">
+        <p class="kb-cat" itemprop="category">Permissions</p>
+        <h2 itemprop="title">Who can change what: authorization rules</h2>
+        <div class="kb-body" itemprop="body">
+          <p>Permissions are also HTML. An <code>AuthorizationRule</code> item names an <strong>actor</strong>, a <strong>resource</strong> path, one or more <strong>methods</strong>, an optional CSS <strong>selector</strong>, and an <strong>action</strong> (allow or deny). You can store rules in any page on your host.</p>
+          <ul>
+            <li>Writes nobody has allowed are refused, so start by allowing only what visitors really need.</li>
+            <li>Use <code>*</code> for everyone, <code>users</code> for anyone signed in, or a group or user name for specific people.</li>
+            <li>Add a selector to allow just part of a page, for example only <code>POST</code> into a list.</li>
+            <li>When rules conflict, the most specific actor wins. If they're equally specific, deny wins.</li>
+          </ul>
+          <p>Rules decide <em>who</em> can write. To control <em>what</em> they can write, add a closed shape constraint that lists the elements and attributes allowed, and a schema for the values. Uploads over WebDAV skip these checks, so review what you upload that way.</p>
+        </div>
+      </div>
+      <div class="feedback" itemscope itemtype="urn:support:Feedback">
+        <data itemprop="yes" value="0"></data>
+        <data itemprop="no" value="0"></data>
+      </div>
+    </article>
+  </section>
+
+  <p class="empty" id="no-results" hidden>No articles match your search.</p>
+
+  <aside class="panel callout">
+    <h2>Still stuck?</h2>
+    <p>Open a ticket on the <a href="/index.html">ticket board</a> and we'll get back to you.</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p><a href="/index.html">Tickets</a> · <a href="/help.html">Help centre</a></p>
+</footer>
+</body>
+</html>

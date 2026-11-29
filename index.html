@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Desk Demo – Tickets</title>
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/board.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/index.html">Support Desk Demo</a>
+  <nav aria-label="Main">
+    <a href="/index.html" aria-current="page">Tickets</a>
+    <a href="/help.html">Help centre</a>
+  </nav>
+</header>
+
+<main id="app">
+  <details class="panel" id="new-ticket" open>
+    <summary>New ticket</summary>
+    <form id="ticket-form" autocomplete="off">
+      <div class="field">
+        <label for="f-title">Title</label>
+        <input id="f-title" name="title" required maxlength="120" placeholder="Can't sign in to the dashboard">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-customer">Customer name</label>
+          <input id="f-customer" name="customer" required maxlength="80" placeholder="Jane Smith">
+        </div>
+        <div class="field">
+          <label for="f-priority">Priority</label>
+          <select id="f-priority" name="priority">
+            <option>Low</option>
+            <option selected>Normal</option>
+            <option>High</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-description">Short description</label>
+        <textarea id="f-description" name="description" rows="3" maxlength="500" placeholder="What happened, and what the customer expected."></textarea>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Add ticket</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </details>
+
+  <p class="hint">Drag a ticket to another column, or use its <strong>Move to</strong> menu.</p>
+
+  <section class="board" id="board" aria-label="Ticket board">
+    <div class="column">
+      <h2 class="col-head">New <span class="count" data-count-for="lane-new">0</span></h2>
+      <ol class="lane" id="lane-new" data-status="New">
+        <li class="ticket" id="t-sample01" itemscope itemtype="urn:support:Ticket">
+          <h3 itemprop="title">Invoice email never arrived</h3>
+          <p itemprop="customer">Priya Patel</p>
+          <data itemprop="priority" value="High"></data>
+          <p itemprop="description">Checked spam folder. Needs the November invoice for an audit today.</p>
+          <time itemprop="created" datetime="2026-11-29T09:12:00Z">29 Nov 2026</time>
+        </li>
+      </ol>
+    </div>
+    <div class="column">
+      <h2 class="col-head">In progress <span class="count" data-count-for="lane-progress">0</span></h2>
+      <ol class="lane" id="lane-progress" data-status="In progress">
+        <li class="ticket" id="t-sample02" itemscope itemtype="urn:support:Ticket">
+          <h3 itemprop="title">Export to CSV drops the last row</h3>
+          <p itemprop="customer">Marco Rossi</p>
+          <data itemprop="priority" value="Normal"></data>
+          <p itemprop="description">Reproduced with a 51-row report. Looking into the paging code.</p>
+          <time itemprop="created" datetime="2026-11-28T15:40:00Z">28 Nov 2026</time>
+        </li>
+      </ol>
+    </div>
+    <div class="column">
+      <h2 class="col-head">Waiting on customer <span class="count" data-count-for="lane-waiting">0</span></h2>
+      <ol class="lane" id="lane-waiting" data-status="Waiting on customer">
+      </ol>
+    </div>
+    <div class="column">
+      <h2 class="col-head">Solved <span class="count" data-count-for="lane-solved">0</span></h2>
+      <ol class="lane" id="lane-solved" data-status="Solved">
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Need an answer fast? Try the <a href="/help.html">Help centre</a>.</p>
+</footer>
+</body>
+</html>
